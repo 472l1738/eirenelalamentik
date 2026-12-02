@@ -1,0 +1,1210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eefa">
+
+<title>Eirene Lalamentik | My Little World</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f7c9dc;
+    --pink-dark: #df8eaf;
+    --lavender: #e7dcf7;
+    --purple: #9276b8;
+    --blue: #d9eafa;
+    --cream: #fffaf5;
+    --text: #51465a;
+    --muted: #91859a;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 25px 0;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink-dark);
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--purple);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 760px;
+    background: var(--lavender);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 130px 0 80px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    background: var(--pink);
+    top: -180px;
+    right: -100px;
+    opacity: .7;
+}
+
+.hero::after {
+    content: "♡";
+    position: absolute;
+    font-size: 150px;
+    color: rgba(255,255,255,.45);
+    bottom: -35px;
+    left: 4%;
+    transform: rotate(-15deg);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text .eyebrow {
+    background: white;
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--purple);
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 9vw, 105px);
+    font-weight: 500;
+    line-height: .95;
+    margin: 30px 0;
+    color: var(--text);
+}
+
+.hero-text h1 span {
+    font-family: 'Pacifico', cursive;
+    color: var(--pink-dark);
+    font-size: .75em;
+}
+
+.hero-text p {
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 2;
+    color: var(--muted);
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: var(--purple);
+    color: white;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(146,118,184,.2);
+    transition: .3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+}
+
+.hero-photo-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-photo {
+    width: 340px;
+    height: 440px;
+    padding: 13px 13px 45px;
+    background: white;
+    transform: rotate(4deg);
+    box-shadow: 0 15px 40px rgba(75,54,90,.15);
+}
+
+.hero-photo img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 10px;
+    font-family: 'Pacifico', cursive;
+    font-size: 18px;
+    color: var(--purple);
+}
+
+.sticker {
+    position: absolute;
+    z-index: 3;
+    font-size: 55px;
+}
+
+.sticker-one {
+    top: 20px;
+    right: 15px;
+    transform: rotate(15deg);
+}
+
+.sticker-two {
+    bottom: 5px;
+    left: 10px;
+    transform: rotate(-15deg);
+}
+
+/* GENERAL SECTION */
+
+section {
+    padding: 110px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading small {
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.section-heading h2 span {
+    color: var(--purple);
+    font-style: italic;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--cream);
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-decoration {
+    background: var(--pink);
+    padding: 25px;
+    border-radius: 48% 48% 8px 8px;
+    transform: rotate(-3deg);
+}
+
+.about-decoration-inner {
+    border: 2px dashed white;
+    border-radius: 48% 48% 8px 8px;
+    min-height: 370px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+}
+
+.about-decoration-inner span {
+    font-size: 65px;
+}
+
+.about-decoration-inner h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 27px;
+    color: white;
+    margin-top: 15px;
+}
+
+.about-decoration-inner p {
+    color: white;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.about-text {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(100,80,110,.06);
+}
+
+.about-text h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: var(--purple);
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 13px;
+    line-height: 2.1;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* QUICK FACTS */
+
+.facts {
+    background: var(--blue);
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.fact-card {
+    background: white;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.fact-card:hover {
+    transform: translateY(-8px) rotate(-2deg);
+}
+
+.fact-card .emoji {
+    font-size: 35px;
+}
+
+.fact-card h3 {
+    font-size: 13px;
+    margin: 15px 0 8px;
+}
+
+.fact-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* DREAM */
+
+.dream {
+    background: var(--pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.dream-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.dream-visual {
+    background: white;
+    padding: 45px;
+    border-radius: 50% 50% 25px 25px;
+    text-align: center;
+}
+
+.dream-visual .big-icon {
+    font-size: 110px;
+}
+
+.dream-visual h3 {
+    font-family: 'Pacifico', cursive;
+    color: var(--purple);
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+.dream-copy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 70px);
+    line-height: 1;
+    font-weight: 500;
+}
+
+.dream-copy h2 span {
+    color: white;
+    font-style: italic;
+}
+
+.dream-copy p {
+    color: #785b6a;
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+/* VOLLEYBALL */
+
+.volleyball {
+    background: var(--cream);
+}
+
+.volley-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.volley-image {
+    height: 420px;
+    border-radius: 25px;
+    overflow: hidden;
+    transform: rotate(-2deg);
+    box-shadow: 0 12px 30px rgba(60,50,70,.1);
+}
+
+.volley-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.volley-text {
+    background: var(--lavender);
+    padding: 40px;
+    border-radius: 25px;
+}
+
+.volley-text h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 30px;
+    color: var(--purple);
+    margin-bottom: 20px;
+}
+
+.volley-text p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* MY LITTLE JOYS */
+
+.joys {
+    background: var(--lavender);
+}
+
+.joys-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.joy-card {
+    background: white;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.joy-card:hover {
+    transform: translateY(-7px);
+}
+
+.joy-card span {
+    font-size: 45px;
+}
+
+.joy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 18px 0 10px;
+    color: var(--purple);
+}
+
+.joy-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* AWARDS */
+
+.awards {
+    background: var(--cream);
+}
+
+.awards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.award-photo {
+    background: white;
+    padding: 14px 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(80,60,90,.1);
+}
+
+.award-photo:first-child {
+    transform: rotate(-3deg);
+}
+
+.award-photo:last-child {
+    transform: rotate(3deg);
+    margin-top: 55px;
+}
+
+.award-photo img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* MEMORIES */
+
+.memories {
+    background: var(--blue);
+    text-align: center;
+}
+
+.memories-box {
+    background: white;
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 45px;
+    border-radius: 35px;
+    position: relative;
+}
+
+.memories-box .heart {
+    font-size: 50px;
+}
+
+.memories-box h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(30px, 5vw, 50px);
+    color: var(--purple);
+    margin: 20px 0;
+}
+
+.memories-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* CLOSING */
+
+.closing {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 120px 0;
+}
+
+.closing .small {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--pink);
+}
+
+.closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 8vw, 95px);
+    font-weight: 500;
+    margin: 25px 0;
+    line-height: 1.1;
+}
+
+.closing h2 span {
+    font-family: 'Pacifico', cursive;
+    color: var(--pink);
+}
+
+.closing p {
+    max-width: 480px;
+    margin: auto;
+    color: #eee6f7;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.closing .signature {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    margin-top: 35px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #51465a;
+    color: white;
+    padding: 25px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-inner span {
+    font-size: 10px;
+    color: #e3d9ec;
+    letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero-content,
+    .about-layout,
+    .dream-layout,
+    .volley-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 140px;
+    }
+
+    .hero-photo-wrap {
+        margin-top: 30px;
+    }
+
+    .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .joys-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-text h1 {
+        font-size: 65px;
+    }
+
+    .hero-photo {
+        width: 270px;
+        height: 360px;
+    }
+
+    .about-text,
+    .volley-text {
+        padding: 27px;
+    }
+
+    .facts-grid,
+    .joys-grid,
+    .awards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .award-photo:last-child {
+        margin-top: 10px;
+    }
+
+    .award-photo img {
+        height: 300px;
+    }
+
+    .memories-box {
+        padding: 45px 25px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">eirene ♡</a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About Me</a>
+            <a href="#facts">My Details</a>
+            <a href="#dream">My Dream</a>
+            <a href="#volleyball">Volleyball</a>
+            <a href="#awards">Awards</a>
+            <a href="#memories">Memories</a>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+            ☰
+        </button>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">♡ WELCOME TO MY LITTLE WORLD ♡</span>
+
+            <h1>
+                Hello,<br>
+                I'm <span>Eirene!</span>
+            </h1>
+
+            <p>
+                A girl with big dreams, a curious mind,
+                and a heart full of little adventures.
+                Welcome to my personal corner of the internet!
+            </p>
+
+            <a href="#about" class="hero-button">
+                GET TO KNOW ME ♡
+            </a>
+
+        </div>
+
+        <div class="hero-photo-wrap">
+
+            <div class="sticker sticker-one">🌸</div>
+            <div class="sticker sticker-two">✨</div>
+
+            <div class="hero-photo">
+                <img src="profile.jpg" alt="Eirene Lalamentik">
+                <div class="photo-caption">just being me ♡</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ABOUT ME -->
+
+<section class="about" id="about">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>A LITTLE ABOUT ME ♡</small>
+            <h2>Nice to meet <span>you!</span></h2>
+        </div>
+
+        <div class="about-layout">
+
+            <div class="about-decoration">
+                <div class="about-decoration-inner">
+                    <span>🎀</span>
+                    <h3>That's me!</h3>
+                    <p>Growing, learning, and making memories.</p>
+                </div>
+            </div>
+
+            <div class="about-text">
+
+                <h3>My little story ♡</h3>
+
+                <p>
+                    Hi! My name is Eirene Lalamentik, and I was born
+                    in Lembean on August 12, 2010. I am a girl who
+                    loves trying new things, learning, and making
+                    beautiful memories with the people around me.
+                </p>
+
+                <p>
+                    I also have a special love for children, and
+                    I find happiness in being around them.
+                    I am really interested in learning about health
+                    because I want to understand more about the
+                    human body and how to care for others.
+                </p>
+
+                <p>
+                    I know I am still growing and discovering
+                    who I want to be, but I am excited about
+                    the journey ahead of me.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MY DETAILS -->
+
+<section class="facts" id="facts">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>A FEW THINGS ABOUT ME</small>
+            <h2>Little <span>details.</span></h2>
+        </div>
+
+        <div class="facts-grid">
+
+            <div class="fact-card">
+                <div class="emoji">🌷</div>
+                <h3>My Name</h3>
+                <p>Eirene Lalamentik</p>
+            </div>
+
+            <div class="fact-card">
+                <div class="emoji">🎂</div>
+                <h3>Birthday</h3>
+                <p>August 12, 2010</p>
+            </div>
+
+            <div class="fact-card">
+                <div class="emoji">📍</div>
+                <h3>Born In</h3>
+                <p>Lembean</p>
+            </div>
+
+            <div class="fact-card">
+                <div class="emoji">💗</div>
+                <h3>My Dream</h3>
+                <p>Become a Doctor</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MY DREAM -->
+
+<section class="dream" id="dream">
+
+    <div class="container dream-layout">
+
+        <div class="dream-visual">
+            <div class="big-icon">🩺</div>
+            <h3>Future Doctor</h3>
+        </div>
+
+        <div class="dream-copy">
+
+            <div class="section-heading" style="text-align:left;margin-bottom:25px;">
+                <small>MY BIGGEST DREAM</small>
+            </div>
+
+            <h2>
+                One day,<br>
+                I want to be a <span>doctor.</span>
+            </h2>
+
+            <p>
+                One of my biggest dreams is to become a doctor someday.
+                I want to learn more about health, understand the
+                human body, and be able to care for others.
+            </p>
+
+            <p>
+                I know this dream will take hard work, patience,
+                and dedication. But I want to keep learning,
+                keep trying, and do my best to make it happen.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VOLLEYBALL -->
+
+<section class="volleyball" id="volleyball">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>ONE OF MY FAVORITE HOBBIES</small>
+            <h2>Volleyball <span>girl!</span></h2>
+        </div>
+
+        <div class="volley-layout">
+
+            <div class="volley-image">
+                <img
+                    src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1200&q=85"
+                    alt="Volleyball"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="volley-text">
+
+                <h3>Play, laugh, repeat! 🏐</h3>
+
+                <p>
+                    One of my favorite hobbies is playing volleyball.
+                    It makes me happy, teaches me teamwork,
+                    and allows me to enjoy time with my friends.
+                </p>
+
+                <p>
+                    I love the fun moments, the teamwork,
+                    and the memories that come with every game.
+                    For me, volleyball is more than just a sport.
+                    It is a way to enjoy life and connect with others.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MY LITTLE JOYS -->
+
+<section class="joys" id="joys">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>THINGS THAT MAKE ME HAPPY</small>
+            <h2>My little <span>joys.</span></h2>
+        </div>
+
+        <div class="joys-grid">
+
+            <div class="joy-card">
+                <span>🏐</span>
+                <h3>Volleyball</h3>
+                <p>Playing, learning teamwork, and enjoying every game.</p>
+            </div>
+
+            <div class="joy-card">
+                <span>🧸</span>
+                <h3>Children</h3>
+                <p>Spending time with children always makes me happy.</p>
+            </div>
+
+            <div class="joy-card">
+                <span>📚</span>
+                <h3>Learning</h3>
+                <p>Discovering new things and exploring interesting topics.</p>
+            </div>
+
+            <div class="joy-card">
+                <span>🩺</span>
+                <h3>Health</h3>
+                <p>Learning about the human body and how to care for others.</p>
+            </div>
+
+            <div class="joy-card">
+                <span>📸</span>
+                <h3>Memories</h3>
+                <p>Capturing beautiful moments with the people I love.</p>
+            </div>
+
+            <div class="joy-card">
+                <span>🎀</span>
+                <h3>New Experiences</h3>
+                <p>Trying new things and enjoying every little adventure.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TWO AWARDS -->
+
+<section class="awards" id="awards">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>SPECIAL MOMENTS ♡</small>
+            <h2>My <span>awards.</span></h2>
+        </div>
+
+        <div class="awards-grid">
+
+            <div class="award-photo">
+                <img src="award1.jpg" alt="Award 1" loading="lazy">
+            </div>
+
+            <div class="award-photo">
+                <img src="award2.jpg" alt="Award 2" loading="lazy">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="memories" id="memories">
+
+    <div class="container">
+
+        <div class="memories-box">
+
+            <div class="heart">💌</div>
+
+            <h2>Making memories is my favorite thing.</h2>
+
+            <p>
+                For now, I just want to enjoy my teenage years,
+                laugh a lot, make unforgettable memories,
+                try new experiences, and spend precious moments
+                with my friends.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing">
+
+    <div class="container">
+
+        <div class="small">THIS IS MY STORY ♡</div>
+
+        <h2>
+            Growing up,<br>
+            dreaming big,<br>
+            <span>and enjoying life.</span>
+        </h2>
+
+        <p>
+            I may not know exactly what the future holds,
+            but I am excited to discover it one step at a time.
+            Thank you for being part of my little world!
+        </p>
+
+        <div class="signature">
+            Love, Eirene ♡
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <span>© 2026 EIRENE LALAMENTIK</span>
+
+        <span>MADE WITH LOVE ♡</span>
+
+        <a href="#home">BACK TO TOP ↑</a>
+
+    </div>
+
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(
+    ".section-heading, .about-layout, .fact-card, .dream-layout, .volley-layout, .joy-card, .award-photo, .memories-box"
+).forEach(element => {
+    element.classList.add("reveal");
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
